@@ -10,7 +10,7 @@
 
 Projeto autoral · **MELLO DEV — 2026**
 
-**[🍨 Demonstração](#-demonstração)** · **[💼 Disponível para venda](#-disponível-para-venda)** · **[Tecnologias](#-tecnologias)**
+**[🍨 ACESSAR SITE](https://picolovers.vercel.app/)** · **[💼 Disponível para venda](#-disponível-para-venda)** · **[Tecnologias](#-tecnologias)**
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
@@ -28,7 +28,9 @@ A identidade combina azul, rosa e creme, com um tema visual diferente para cada 
 
 ## ▶️ Demonstração
 
-Solicite o acesso à demonstração pelo meu [Instagram](https://www.instagram.com/truemelloo/).
+Experimente a Picolovers online: **[https://picolovers.vercel.app/](https://picolovers.vercel.app/)**.
+
+[![Acessar demonstração](https://img.shields.io/badge/Acessar_demonstração-FF62B5?style=for-the-badge&logo=vercel&logoColor=white)](https://picolovers.vercel.app/)
 
 <div align="center">
 <img src="docs/capturas/desktop/morango.png" alt="Tela inicial da Picolovers" width="900">
