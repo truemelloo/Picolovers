@@ -1,0 +1,1087 @@
+/* Estilos da cena principal e transições de sabores. */
+
+.hero {
+  overflow-anchor: none;
+  position: relative;
+  isolation: isolate;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 44% 32%,
+    color-mix(in srgb, var(--accent), white 18%) 0%,
+    var(--accent) 43%,
+    var(--flavor-primary) 105%
+  );
+  --mx: 0;
+  --my: 0;
+  --mz: 0;
+  --melt: 0;
+  --exit: 0;
+  --side: 1;
+  perspective: 1300px;
+  touch-action: pan-y pinch-zoom;
+}
+.waves,
+.shine,
+.liquid,
+.produce {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.waves {
+  inset: auto -3% -1.5%;
+  height: min(65%, 46vw);
+  background: no-repeat center bottom/cover;
+  mask-image: linear-gradient(transparent, #000 32%);
+  animation: tide 12s ease-in-out infinite alternate;
+  transform-origin: bottom;
+}
+.shine {
+  background: radial-gradient(
+    ellipse at calc(50% + var(--mx) * 50%) calc(50% + var(--my) * 50%),
+    #fff8ed 0%,
+    transparent 63%
+  );
+  opacity: calc(var(--mz) * 0.16);
+  mix-blend-mode: screen;
+  z-index: 5;
+}
+@keyframes tide {
+  to {
+    transform: scale(1.04, 1.07) translateX(1.5%);
+  }
+}
+h1 {
+  position: absolute;
+  top: 39.5%;
+  width: 98%;
+  left: 1%;
+  height: min(23vw, 35%);
+  transform: translate(
+      calc(var(--mx) * -7px),
+      calc(-50% + var(--my) * -6px + var(--exit) * -14% * var(--side))
+    )
+    scale(calc(1 - var(--exit) * 0.1));
+  opacity: calc(1 - var(--exit));
+  clip-path: inset(-30% -5% calc(var(--exit) * 130% - 12%) -5%);
+  pointer-events: none;
+}
+h1 svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+h1 text {
+  fill: var(--cream);
+  font-size: 289px;
+  letter-spacing: -9px;
+  paint-order: stroke;
+  stroke: var(--cream);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 6px 0 color-mix(in srgb, var(--ink) 10%, transparent));
+}
+.product {
+  position: absolute;
+  height: min(76%, 56vw);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, calc(-50% + var(--melt) * 48% * var(--side)))
+    scale(calc(1 - var(--melt) * 0.23));
+  z-index: 3;
+  pointer-events: none;
+  perspective: 1000px;
+}
+.floating,
+.model,
+.model img {
+  height: 100%;
+}
+.model {
+  transform: rotateZ(var(--tilt)) rotateY(calc(var(--mx) * 8deg)) rotateX(calc(var(--my) * -6deg));
+  position: relative;
+  filter: drop-shadow(
+    calc(6px - var(--mx) * 22px) calc(15px - var(--my) * 18px) 16px var(--flavor-shadow)
+  );
+}
+.model:not(.loaded) {
+  clip-path: inset(calc(var(--melt) * 100%) 0 0);
+}
+.model.loaded img {
+  visibility: hidden;
+}
+.model canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.floating {
+  animation: float 6s ease-in-out infinite alternate;
+  transform-style: preserve-3d;
+}
+@keyframes float {
+  from {
+    transform: translateY(-1%) rotate(-1.5deg);
+  }
+  to {
+    transform: translateY(1.4%) rotate(1.5deg);
+  }
+}
+.contact-shadow {
+  position: absolute;
+  top: 89%;
+  left: 43%;
+  width: 16%;
+  height: 3%;
+  background: radial-gradient(ellipse, var(--flavor-secondary), transparent 68%);
+  filter: blur(6px);
+  transform: translate(calc(var(--mx) * -30px), calc(var(--my) * -12px));
+  opacity: calc(0.5 - var(--melt) * 0.5);
+  mix-blend-mode: multiply;
+}
+.fruit {
+  position: absolute;
+  pointer-events: none;
+  translate: calc(var(--variation) * 1vw + var(--mx) * var(--depth, 16px))
+    calc(var(--my) * var(--depth, 16px));
+  transform: translate(
+      calc(var(--dir) * var(--exit) * 240% * var(--side)),
+      calc(var(--exit) * -70%)
+    )
+    rotate(calc(var(--exit) * 120deg));
+  opacity: calc(1 - var(--exit));
+  filter: drop-shadow(
+      calc(4px - var(--mx) * 12px) calc(11px - var(--my) * 9px) 9px var(--flavor-shadow)
+    )
+    brightness(calc(1 + var(--mz) * 0.06));
+}
+.fruit img {
+  display: block;
+  width: 100%;
+  animation: orbit calc(6s + var(--j) * 0.66s) ease-in-out infinite alternate;
+  animation-delay: calc(-1s * var(--j));
+  rotate: var(--rot, 0deg);
+}
+@keyframes orbit {
+  0% {
+    transform: translate(-4%, 5%) rotate(-6deg);
+  }
+  50% {
+    transform: translate(5%, -4%) rotate(3deg);
+  }
+  100% {
+    transform: translate(-2%, -10%) rotate(8deg);
+  }
+}
+.fruit0 {
+  width: min(7.7vw, 13vh);
+  top: 15%;
+  left: 19%;
+  --rot: -14deg;
+  --depth: -15px;
+}
+.fruit1 {
+  width: min(10.7vw, 18vh);
+  top: 54%;
+  left: 63%;
+  --rot: 64deg;
+  z-index: 4;
+  --depth: 30px;
+}
+.fruit2 {
+  width: min(5.2vw, 9vh);
+  top: 19%;
+  right: 20%;
+  --rot: 87deg;
+  --depth: -20px;
+  filter: blur(1px);
+}
+.fruit3 {
+  width: min(15vw, 25vh);
+  bottom: 10%;
+  left: -6%;
+  --rot: 13deg;
+  --depth: 34px;
+  z-index: 4;
+}
+.fruit3 img {
+  filter: blur(3px);
+}
+.fruit4 {
+  top: 58%;
+  left: 34%;
+  width: 4.4vw;
+  --rot: -8deg;
+  --depth: 30px;
+}
+.fruit5 {
+  top: 15%;
+  right: 34%;
+  width: 3.2vw;
+  --rot: 72deg;
+  filter: blur(1px);
+}
+.fruit6 {
+  width: min(15vw, 25vh);
+  bottom: 11%;
+  right: -6%;
+  --rot: -65deg;
+  --depth: 35px;
+}
+.fruit6 img {
+  filter: blur(2.7px);
+}
+.drop {
+  position: absolute;
+  border-radius: 60% 45% 60% 45%;
+  background: radial-gradient(
+    circle at 30% 20%,
+    #fff 0%,
+    #fff7 13%,
+    transparent 35%,
+    #76142855 80%,
+    #fff6
+  );
+  aspect-ratio: 0.9;
+  animation: drip 6s infinite ease-in-out alternate;
+  opacity: calc(0.77 - var(--exit));
+  box-shadow: 2px 4px 5px #68113614;
+}
+@keyframes drip {
+  to {
+    transform: translate(8px, 29px) rotate(59deg);
+  }
+}
+.rays {
+  position: absolute;
+  width: min(5vw, 9vh);
+  left: 34%;
+  top: 15%;
+  color: var(--cream);
+  opacity: calc(1 - var(--exit));
+  transform: rotate(-6deg);
+}
+.copy {
+  position: absolute;
+  left: 8%;
+  top: 57.5%;
+  width: min(26vw, 46vh);
+  z-index: 6;
+  opacity: calc(1 - var(--exit));
+  translate: 0 calc(var(--exit) * 12px);
+}
+.copy p {
+  max-width: 19em;
+  font-weight: 650;
+  font-size: clamp(16px, min(1.39vw, 2.35vh), 32px);
+  letter-spacing: -0.025em;
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+.copy .pill {
+  margin-top: 1.45em;
+  font-size: clamp(15px, 1.2vw, 27px);
+  height: 3.5em;
+  gap: 1.45em;
+}
+.seal {
+  position: absolute;
+  top: 56%;
+  right: 11%;
+  width: min(10.5vw, 17vh);
+  transform: rotate(14deg);
+  color: var(--cream);
+  fill: currentColor;
+  opacity: calc(1 - var(--exit));
+  filter: drop-shadow(0 2px 6px var(--flavor-shadow));
+}
+.seal text {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  transform-origin: center;
+  animation: spin 40s infinite linear;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.herofoot {
+  position: absolute;
+  inset: auto var(--gutter) 4.6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 7;
+  font-weight: 800;
+}
+.counter {
+  gap: 1em;
+  font-size: clamp(14px, 1.1vw, 24px);
+}
+.counter b {
+  font: 400 2em var(--title);
+}
+.track {
+  width: 7vw;
+  height: 3px;
+  background: color-mix(in srgb, var(--ink) 28%, transparent);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transition: width 0.7s var(--ease);
+}
+.pick,
+.pause {
+  width: 2.3em;
+  height: 2.5em;
+}
+.scroll {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 0.6em;
+  font-size: clamp(14px, 1.04vw, 24px);
+  padding: 12px;
+  white-space: nowrap;
+}
+.scroll svg {
+  animation: nudge 1.2s ease-in-out infinite alternate;
+}
+@keyframes nudge {
+  to {
+    transform: translateY(5px);
+  }
+}
+.arrows {
+  gap: 12px;
+}
+.liquid {
+  display: none;
+  z-index: 9;
+  inset: -18% 0 0;
+  height: 121%;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 10px 16px var(--flavor-shadow));
+}
+.changing .liquid {
+  display: block;
+}
+.paused *,
+.offstage * {
+  animation-play-state: paused !important;
+}
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  background: var(--bg);
+  clip-path: url(#drain);
+}
+.intro svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.flow {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10vw;
+  clip-path: url(#pour);
+  background: radial-gradient(ellipse at center, var(--accent), var(--flavor-primary));
+}
+.flow > img {
+  width: 12vw;
+  animation: pop 1.3s 0.2s both;
+}
+.flow > img:nth-of-type(2) {
+  width: min(41vw, 300px);
+  animation: pop 0.92s 0.16s var(--spring) both;
+  filter: drop-shadow(0 15px 24px var(--flavor-shadow));
+}
+@keyframes pop {
+  from {
+    clip-path: inset(0 0 100%);
+    transform: translateY(-70px) scale(0.4, 1.5);
+  }
+  65% {
+    clip-path: inset(0);
+    transform: scale(1.08, 0.94);
+  }
+  to {
+    transform: none;
+    clip-path: inset(0);
+  }
+}
+.entering .product,
+.entering h1,
+.entering .copy,
+.entering header {
+  animation: reveal 0.8s var(--ease) 1.18s backwards;
+}
+.entering .copy,
+.entering header {
+  animation-delay: 1.6s;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 8%;
+    clip-path: inset(0 0 100%);
+    rotate: y 20deg;
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-30%);
+  }
+}
+.hero:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 16%;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 40%, transparent));
+  pointer-events: none;
+}
+[data-flavor='framboesa'] .hero:after {
+  height: 33%;
+  background: linear-gradient(transparent, #ffb9ccb0);
+}
+[data-flavor='framboesa'] .hero {
+  --ink: #47051c;
+}
+[data-flavor='framboesa'] header:not(.stuck) {
+  color: #45041b;
+}
+.hero:not(.changing) .drop {
+  z-index: 0;
+}
+.waves {
+  height: min(62%, 42vw);
+  mask-image: linear-gradient(transparent, #000 39%);
+}
+.hero h1 {
+  z-index: 1;
+}
+.fruit0,
+.fruit2,
+.fruit4,
+.fruit5 {
+  z-index: 2;
+}
+.fruit2 {
+  --rot: 3deg;
+  right: 19%;
+  top: 17%;
+}
+.fruit1 {
+  --rot: 26deg;
+  top: 53%;
+}
+.seal {
+  right: 12.5%;
+  top: 54%;
+  width: min(11.4vw, 17vh);
+}
+.seal text {
+  font-size: 16px;
+  letter-spacing: 1.2px;
+}
+@media (min-aspect-ratio: 2/1) {
+  .product {
+    height: 71%;
+    top: 52%;
+  }
+  header {
+    padding-block: 1.1vw;
+  }
+  .fruit0,
+  .fruit2 {
+    top: 18%;
+  }
+  .copy {
+    width: 28vw;
+  }
+  .copy .pill {
+    margin-top: 1em;
+    height: 3em;
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  .hero {
+    min-height: 730px;
+  }
+  .product {
+    height: min(66%, 70vw);
+    top: 47%;
+  }
+  .waves {
+    height: 46%;
+  }
+  .copy {
+    width: 29vw;
+    left: 5%;
+    top: 55%;
+  }
+  .copy p {
+    font-size: clamp(15px, 1.8vw, 21px);
+  }
+  .copy .pill {
+    font-size: clamp(13px, 1.6vw, 19px);
+    gap: 1em;
+  }
+  .fruit0 {
+    width: 11vw;
+    top: 19%;
+    left: 15%;
+  }
+  .fruit1 {
+    top: 51%;
+    width: 14vw;
+    left: 67%;
+  }
+  .fruit2 {
+    top: 21%;
+    width: 9vw;
+    right: 13%;
+  }
+  .fruit4 {
+    top: 51%;
+    left: 29%;
+    width: 6vw;
+  }
+  .fruit5 {
+    top: 17%;
+    width: 5vw;
+  }
+  .fruit3,
+  .fruit6 {
+    width: 24vw;
+    bottom: 11%;
+    --depth: 8px;
+  }
+  .seal {
+    top: 66%;
+    right: 16%;
+    width: 15vw;
+  }
+  .rays {
+    left: 30%;
+    top: 18%;
+    width: 7vw;
+  }
+  h1 {
+    top: 37%;
+    height: 26vw;
+  }
+}
+@media (max-width: 700px), (max-aspect-ratio: 7/10) {
+  .hero {
+    min-height: 650px;
+    --gutter: 5vw;
+  }
+  .waves {
+    height: 48%;
+    width: 118%;
+    left: -9%;
+    mask-image: linear-gradient(transparent, #000 70%);
+  }
+  .product {
+    height: min(49%, 100vw);
+    top: 39.5%;
+  }
+  h1 {
+    top: 29%;
+    height: min(33vw, 18%);
+    width: 102%;
+    left: -1%;
+  }
+  .rays {
+    top: 14%;
+    left: 21%;
+    width: 9vw;
+  }
+  .copy {
+    left: 7%;
+    top: 65%;
+    width: 86%;
+    text-align: center;
+    display: grid;
+    justify-items: center;
+  }
+  .copy p {
+    font-size: clamp(14px, 1.87svh, 22px);
+    max-width: 22em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .copy .pill {
+    height: 3.1em;
+    margin-top: 0.85em;
+    font-size: clamp(14px, 1.85svh, 22px);
+  }
+  .fruit0 {
+    top: 17.6%;
+    left: 7%;
+    width: 14vw;
+  }
+  .fruit1 {
+    top: 42%;
+    left: 75%;
+    width: 20vw;
+    --rot: -4deg;
+    --depth: 8px;
+  }
+  .fruit2 {
+    top: 14%;
+    right: 11%;
+    width: 11vw;
+  }
+  .fruit3,
+  .fruit6 {
+    width: 25vw;
+    bottom: 19%;
+  }
+  .fruit3 {
+    left: -13%;
+  }
+  .fruit6 {
+    right: -14%;
+  }
+  .fruit4 {
+    left: 22%;
+    top: 53%;
+    width: 8vw;
+  }
+  .fruit5 {
+    top: 11%;
+    right: 30%;
+    width: 7vw;
+  }
+  .seal {
+    top: 39%;
+    left: 6%;
+    width: 21vw;
+  }
+  .herofoot {
+    bottom: 2.8%;
+  }
+  .counter {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .counter b {
+    font-size: 1.7em;
+  }
+  .track {
+    width: 10vw;
+  }
+  .arrows {
+    gap: 8px;
+  }
+  .arrows .round {
+    width: 44px;
+  }
+  .pause {
+    width: 24px;
+  }
+  .scroll {
+    font-size: 12px;
+    bottom: 85%;
+    padding: 6px;
+    gap: 0.5em;
+  }
+  .contact-shadow {
+    top: 62%;
+    width: 30%;
+    height: 2%;
+    left: 39%;
+  }
+  .drop {
+    max-width: 9px;
+  }
+}
+@media (max-height: 740px) and (max-width: 700px) {
+  .hero {
+    min-height: 615px;
+  }
+  .product {
+    height: 44%;
+    top: 38.2%;
+  }
+  h1 {
+    top: 31%;
+  }
+  .copy {
+    top: 61%;
+  }
+  .herofoot {
+    bottom: 2%;
+  }
+  .scroll {
+    bottom: 86%;
+  }
+  .fruit0 {
+    top: 16%;
+    width: 11vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pause {
+    display: none;
+  }
+}
+.mobile-name {
+  display: none;
+}
+.fruit4 {
+  left: 35.5%;
+  --variation: 0 !important;
+  --depth: 9px;
+  width: 3.8vw;
+}
+.herofoot:before {
+  content: '';
+  position: absolute;
+  inset: -25% -10% -100%;
+  background: linear-gradient(0deg, var(--bg), transparent);
+  opacity: 0.36;
+  z-index: -1;
+  pointer-events: none;
+}
+[data-flavor='framboesa'] .waves {
+  mask-image: linear-gradient(transparent 3%, #0004 39%, #000 63%);
+}
+[data-flavor='framboesa'] .hero {
+  background: radial-gradient(ellipse at 38% 46%, #ffb9c9, #ed5274 65%, #d8305a);
+}
+[data-flavor='framboesa'] .herofoot {
+  color: #360820;
+}
+:is([data-flavor='maracuja'], [data-flavor='coco'], [data-flavor='abacaxi'], [data-flavor='limao'])
+  .seal {
+  color: var(--ink);
+  filter: none;
+}
+[data-flavor='mirtilo'] .hero:after {
+  background: linear-gradient(transparent, #e7ddffbf);
+}
+[data-flavor='mirtilo'] .hero {
+  --ink: #210750;
+}
+:is(
+    [data-flavor='manga'],
+    [data-flavor='mirtilo'],
+    [data-flavor='pitaya'],
+    [data-flavor='melancia']
+  )
+  .waves {
+  mask-image: linear-gradient(transparent 9%, #0007 38%, #000 65%);
+}
+@media (max-aspect-ratio: 6/5) {
+  .fruit4 {
+    left: 28%;
+    top: 50%;
+    width: 5vw;
+  }
+}
+@media (max-width: 700px), (max-aspect-ratio: 7/10) {
+  .fruit4 {
+    left: 12%;
+    top: 55%;
+    width: 7vw;
+  }
+  .fruit0 {
+    --depth: 5px;
+  }
+  .product {
+    height: min(45%, 96vw);
+    top: 40%;
+  }
+  .seal {
+    width: 19vw;
+    top: 40%;
+  }
+  .copy {
+    top: 64%;
+  }
+  .copy p {
+    font-size: clamp(14px, 1.75svh, 20px);
+  }
+  .mobile-name {
+    display: block;
+    font: 400 clamp(24px, 3.5svh, 40px)/1 var(--title);
+    margin-bottom: 0.25em;
+  }
+  .scroll {
+    bottom: 96%;
+  }
+  .waves {
+    height: 38%;
+  }
+  .herofoot {
+    bottom: 2%;
+  }
+  .rays {
+    top: 15%;
+  }
+}
+@media (max-height: 750px) and (max-width: 700px) {
+  .hero {
+    min-height: 552px;
+  }
+  .product {
+    height: 42%;
+    top: 37.5%;
+  }
+  .copy {
+    top: 59%;
+  }
+  .copy .pill {
+    height: 43px;
+    margin-top: 10px;
+  }
+  .mobile-name {
+    font-size: 22px;
+  }
+  .herofoot {
+    bottom: 1.3%;
+  }
+  .scroll {
+    bottom: 85%;
+  }
+  .fruit0,
+  .fruit2,
+  .fruit5 {
+    top: 15%;
+  }
+}
+@media (max-height: 650px) and (max-width: 700px) {
+  .copy p {
+    display: none;
+  }
+  .copy {
+    top: 62%;
+  }
+  .copy .pill {
+    margin-top: 6px;
+  }
+  .fruit5 {
+    display: none;
+  }
+  .fruit3,
+  .fruit6 {
+    bottom: 23%;
+  }
+}
+@media (max-height: 650px) and (max-width: 700px) {
+  .copy {
+    top: 60%;
+  }
+  .copy p {
+    display: block;
+    font-size: 12.5px;
+    max-width: 24em;
+  }
+  .copy .pill {
+    height: 39px;
+  }
+  .mobile-name {
+    font-size: 20px;
+  }
+}
+[data-flavor='limao'] .fruit5 {
+  top: 11%;
+  right: 28%;
+}
+[data-flavor='maracuja'] .fruit2 {
+  right: 21%;
+}
+@media (min-width: 701px) and (min-aspect-ratio: 7/10) {
+  .copy p {
+    text-wrap: balance;
+  }
+}
+.herofoot {
+  color: color-mix(in srgb, var(--ink) 82%, #25040a);
+}
+/* Phones held horizontally need a shorter stage and a separate row of controls. */
+@media (orientation: landscape) and (max-height: 610px) and (min-width: 550px) {
+  .hero {
+    min-height: 320px;
+  }
+  header:not(.stuck) {
+    padding-block: 8px;
+  }
+  header:not(.stuck) .logo {
+    width: clamp(98px, 14vw, 125px);
+  }
+  header:not(.stuck) .tools .pill {
+    height: 36px;
+    font-size: 13px;
+  }
+  h1 {
+    top: 39%;
+    height: 35%;
+    width: 98%;
+    left: 1%;
+  }
+  .product {
+    height: 68%;
+    top: 50%;
+  }
+  .waves {
+    height: 56%;
+    width: 106%;
+    left: -3%;
+  }
+  .copy {
+    display: block;
+    width: 30%;
+    text-align: left;
+    left: 7%;
+    top: 56%;
+  }
+  .copy p {
+    font-size: clamp(12px, 2.85vh, 15px);
+    line-height: 1.2;
+  }
+  .copy .pill {
+    height: 36px;
+    font-size: 12px;
+    margin-top: 0.7em;
+  }
+  .mobile-name {
+    display: none;
+  }
+  .fruit0 {
+    width: 6.5vw;
+    left: 21%;
+    top: 17%;
+  }
+  .fruit1 {
+    width: 10vw;
+    left: 61%;
+    top: 56%;
+  }
+  .fruit2 {
+    top: 20%;
+    width: 5.5vw;
+    right: 20%;
+  }
+  .fruit3,
+  .fruit6 {
+    bottom: 15%;
+    width: 13vw;
+  }
+  .fruit3 {
+    left: -7%;
+  }
+  .fruit6 {
+    right: -7%;
+  }
+  .fruit4 {
+    display: none;
+  }
+  .fruit5 {
+    top: 18%;
+    width: 3vw;
+    right: 35%;
+  }
+  .rays {
+    width: 5vw;
+    left: 35%;
+    top: 19%;
+  }
+  .seal {
+    left: auto;
+    right: 12%;
+    width: 12vw;
+    top: 55%;
+  }
+  .contact-shadow {
+    top: 84%;
+    left: 43%;
+    width: 16%;
+  }
+  .herofoot {
+    bottom: 2%;
+  }
+  .arrows {
+    gap: 8px;
+  }
+  .arrows .round {
+    width: 38px;
+    font-size: 14px;
+  }
+  .scroll {
+    bottom: auto;
+    font-size: 12px;
+  }
+  .counter {
+    gap: 8px;
+    font-size: 12px;
+  }
+  .track {
+    width: 7vw;
+  }
+}
+@media (orientation: landscape) and (max-height: 385px) and (min-width: 550px) {
+  .copy p {
+    display: none;
+  }
+  .mobile-name {
+    display: block;
+    font-size: 22px;
+  }
+  .copy .pill {
+    margin-top: 1px;
+  }
+  .seal {
+    width: 18vh;
+  }
+}
+.hero.changing .product {
+  transform: translate(-50%, calc(-50% + var(--melt) * 27%)) scale(calc(1 - var(--melt) * 0.24));
+}
+.hero.pouring .product {
+  z-index: 10;
+}
+.floating {
+  position: relative;
+}
+.forming {
+  display: none;
+}
+.changing .forming {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  clip-path: url(#fillCone);
+  filter: drop-shadow(6px 15px 16px var(--flavor-shadow));
+}
+.changing :is(.model, .forming) {
+  transform: rotateZ(var(--pivot, var(--tilt))) rotateY(calc(var(--mx) * 8deg))
+    rotateX(calc(var(--my) * -6deg));
+}
+.changing .model:not(.loaded) {
+  clip-path: none;
+}

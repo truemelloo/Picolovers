@@ -1,0 +1,28 @@
+{
+  "name": "picolovers",
+  "version": "1.2.0",
+  "description": "Picolovers · Sorveteria artesanal",
+  "scripts": {
+    "test": "playwright test",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write src tests index.html vite.config.js playwright.config.js",
+    "format:check": "prettier --check src tests index.html vite.config.js playwright.config.js"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/lilita-one": "^5.3.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "lucide-react": "^1.93.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "prettier": "^3.10.3"
+  },
+  "private": true
+}
