@@ -1,0 +1,145 @@
+/* Refinamento do cabeçalho: logo com respiro e navegação sensível ao tema. */
+
+header .logo {
+  display: flex;
+  align-items: center;
+  aspect-ratio: auto;
+  height: clamp(72px, 5.3vw, 112px);
+  transition:
+    transform 0.38s var(--ease),
+    height 0.45s var(--ease);
+}
+
+header .logo img {
+  position: static;
+  translate: none;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  transition: filter 0.38s var(--ease);
+}
+
+header.stuck .logo {
+  height: 52px;
+}
+
+header.stuck .logo img {
+  height: 100%;
+}
+
+header nav a {
+  isolation: isolate;
+  border-radius: 100px;
+  transition: transform 0.32s var(--ease);
+}
+
+/* A cápsula cresce por trás do texto, sem deslocar os outros links. */
+header nav a::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -9px -12px;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--cream) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cream) 83%, transparent);
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--ink) 10%, transparent);
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.28s var(--ease),
+    transform 0.38s var(--spring);
+  pointer-events: none;
+}
+
+/* A seção atual tem um traço pequeno; o traço se expande no hover. */
+header nav a::after {
+  left: 8%;
+  right: 8%;
+  bottom: -5px;
+  height: 2px;
+  border-radius: 100px;
+  transform: scaleX(0);
+  transition: transform 0.38s var(--ease);
+  pointer-events: none;
+}
+
+header nav a[aria-current]::after {
+  transform: scaleX(0.32);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  header .logo:hover {
+    transform: translateY(-2px) rotate(-2deg) scale(1.035);
+  }
+
+  header .logo:hover img {
+    filter: drop-shadow(0 5px 7px #64203935);
+  }
+
+  header nav a:hover {
+    transform: translateY(-2px);
+  }
+
+  header nav a:hover::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  header nav a:hover::after,
+  header nav a[aria-current]:hover::after {
+    transform: scaleX(0.78);
+  }
+}
+
+header nav a:focus-visible::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+header nav a:focus-visible::after,
+header nav a[aria-current]:focus-visible::after {
+  transform: scaleX(0.78);
+}
+
+@media (hover: none) {
+  header .logo:hover {
+    transform: none;
+  }
+
+  header nav a:not([aria-current]):hover::after {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 640px) {
+  header .logo {
+    height: 56px;
+  }
+
+  header.stuck .logo {
+    height: 49px;
+  }
+}
+
+@media (max-height: 610px) and (orientation: landscape) {
+  header .logo:not(.menu-logo),
+  header.stuck .logo {
+    height: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header .logo,
+  header .logo img,
+  header nav a,
+  header nav a::before,
+  header nav a::after {
+    transition: none;
+  }
+
+  header .logo:hover,
+  header nav a:hover {
+    transform: none;
+  }
+}
